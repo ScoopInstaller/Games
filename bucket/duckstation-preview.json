@@ -1,5 +1,5 @@
 {
-    "version": "20261130-gb8fc9fb",
+    "version": "20261130144406-bb34ef3",
     "description": "Fast PlayStation 1 emulator (preview build)",
     "homepage": "https://www.duckstation.org/",
     "license": {
@@ -17,37 +17,33 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-x64-release.zip",
-            "hash": "c9e8f97eb104d1c885e648920818fb5596a43263cd81d1979fb8455d6f15273e",
-            "post_install": [
-                "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
-                "echo \"update bin/shortcuts\"",
-                "$shell = New-Object -COM WScript.Shell",
-                "$shortcut = $shell.CreateShortCut(\"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\\DuckStation (preview).lnk\")",
-                "$shortcut.TargetPath = \"$original_dir\\duckstation-qt-x64-ReleaseLTCG.exe\"",
-                "$shortcut.Save()"
-            ],
+            "hash": "755790e515b5552762557a298165194e6f088f5eb82bd912629bd116a2026ace",
             "bin": [
                 [
                     "duckstation-qt-x64-ReleaseLTCG.exe",
-                    "duckstation"
+                    "duckstation-pre"
+                ]
+            ],
+            "shortcuts": [
+                [
+                    "duckstation-qt-x64-ReleaseLTCG.exe",
+                    "DuckStation (Preview)"
                 ]
             ]
         },
         "arm64": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-arm64-release.zip",
-            "hash": "b9313ac9c8370bf5525a220f5e60c1b05167ec54712d1db87f1b4c63e687b662",
-            "post_install": [
-                "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
-                "echo \"update bin/shortcuts\"",
-                "$shell = New-Object -COM WScript.Shell",
-                "$shortcut = $shell.CreateShortCut(\"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\\DuckStation (preview).lnk\")",
-                "$shortcut.TargetPath = \"$original_dir\\duckstation-qt-ARM64-ReleaseLTCG.exe\"",
-                "$shortcut.Save()"
-            ],
+            "hash": "250dc17175b09a7cf1c5930dd2306906eaa12a7ba9d290bdc0f5ad8ae10c0056",
             "bin": [
                 [
                     "duckstation-qt-ARM64-ReleaseLTCG.exe",
-                    "duckstation"
+                    "duckstation-pre"
+                ]
+            ],
+            "shortcuts": [
+                [
+                    "duckstation-qt-ARM64-ReleaseLTCG.exe",
+                    "DuckStation (Preview)"
                 ]
             ]
         }
@@ -55,39 +51,46 @@
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\")) {",
         "   New-item \"$persist_dir\" -ItemType Directory | Out-Null",
-        "   if (Test-Path \"$env:USERPROFILE\\Documents\\DuckStation\") {",
+        "   $userData = \"$env:USERPROFILE\\Documents\\DuckStation\", \"$env:LOCALAPPDATA\\DuckStation\" | Where-Object { Test-Path $_ } | Select-Object -First 1",
+        "   if ($userData) {",
         "       Write-host \"Migrating AppData...\" -ForegroundColor yellow",
-        "       Copy-Item -Path \"$env:USERPROFILE\\Documents\\DuckStation\\*\" -Destination \"$persist_dir\" -Recurse",
-        "       Remove-Item -Path \"$env:USERPROFILE\\Documents\\DuckStation\" -Recurse",
+        "       Copy-Item -Path \"$userData\\*\" -Destination \"$persist_dir\" -Recurse",
+        "       New-Item \"$persist_dir\\settings.ini\" -Force -Value (((Get-Content \"$persist_dir\\settings.ini\" -Encoding utf8) -notmatch '^CheckAtStartup') + '[AutoUpdater]', 'CheckAtStartup = false' | Out-String) | Out-Null",
+        "       Remove-Item -Path $userData -Recurse",
         "   } else {",
-        "       '[Main]', 'SettingsVersion = 3', '[AutoUpdater]', 'CheckAtStartup = false' | Set-Content \"$dir\\settings.ini\"",
+        "       '[AutoUpdater]', 'CheckAtStartup = false' | Set-Content \"$dir\\settings.ini\"",
         "   }",
-        "}"
+        "}",
+        "'custom_properties.ini', 'playtime.dat' | Where-Object { !(Test-Path \"$persist_dir\\$_\") } | ForEach-Object { New-Item \"$dir\\$_\" -ItemType File | Out-Null }"
     ],
+    "post_install": "New-Item \"$dir\\portable.txt\" -ItemType File | Out-Null",
     "persist": [
         "bios",
         "cache",
         "cheats",
         "covers",
-        "dump",
+        "gameicons",
         "gamesettings",
         "inputprofiles",
         "memcards",
+        "patches",
+        "resources\\themes",
         "savestates",
         "screenshots",
         "shaders",
+        "subchannels",
         "textures",
+        "videos",
+        "watches",
+        "custom_properties.ini",
+        "playtime.dat",
         "settings.ini"
     ],
-    "pre_uninstall": "Copy-Item \"$dir\\settings.ini\" \"$persist_dir\" -ErrorAction SilentlyContinue -Force",
-    "post_uninstall": [
-        "echo \"update bin/shortcuts\"",
-        "Remove-Item \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\\DuckStation (preview).lnk\""
-    ],
+    "pre_uninstall": "'settings.ini', 'custom_properties.ini' | ForEach-Object { try { Copy-Item \"$dir\\$_\" \"$persist_dir\" -Force -ErrorAction Stop } catch {} }",
     "checkver": {
         "url": "https://github.com/stenzek/duckstation/releases/tag/preview",
-        "regex": " datetime=\"(?<year>[0-9]{4})-(?<month>[0-9]{2})-(?<day>[0-9]{2})[\\s\\S]*?.*duckstation/commit/(?<commit>[0-9a-f]{7})",
-        "replace": "${year}${month}${day}-g${commit}"
+        "regex": " datetime=\"(?<year>[0-9]{4})-(?<month>[0-9]{2})-(?<day>[0-9]{2})T(?<hour>[0-9]{2}):(?<minute>[0-9]{2}):(?<second>[0-9]{2})Z\"[\\s\\S]*?.*duckstation/commit/(?<commit>[0-9a-f]{7})",
+        "replace": "${year}${month}${day}${hour}${minute}${second}-${commit}"
     },
     "autoupdate": {
         "architecture": {
