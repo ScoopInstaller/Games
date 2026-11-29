@@ -33,8 +33,9 @@
         "settings"
     ],
     "checkver": {
-        "github": "https://github.com/Davidobot/BetterJoy",
-        "regex": "download/(?<build>v[\\d\\.]+[a-z]?)",
+        "github": "https://api.github.com/repos/Davidobot/BetterJoy/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "download/(?<build>v[\\d.]+[a-z]?)/",
         "replace": "${1}"
     },
     "autoupdate": {
