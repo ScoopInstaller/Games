@@ -34,8 +34,8 @@
         "Screenshots"
     ],
     "checkver": {
-        "github": "https://github.com/ZDoom/gzdoom",
-        "regex": "/releases/tag/(?:g)?([\\w.]+)"
+        "github": "https://api.github.com/repos/ZDoom/gzdoom/releases/latest",
+        "regex": "^g?([\\w.]+)$"
     },
     "autoupdate": {
         "architecture": {
