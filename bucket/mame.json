@@ -1,5 +1,5 @@
 {
-    "version": "0.287",
+    "version": "0.289",
     "description": "Arcade machine emulator",
     "homepage": "http://mamedev.org",
     "license": {
@@ -28,8 +28,8 @@
             ]
         },
         "64bit": {
-            "url": "https://github.com/mamedev/mame/releases/download/mame0287/mame0287b_x64.exe#/dl.7z",
-            "hash": "68cdaf6d48213c6f3d0f7fa7f2733db46f74e400ad66db2d8a8d777430a42fb9",
+            "url": "https://github.com/mamedev/mame/releases/download/mame0289/mame0289b_x64.exe#/dl.7z",
+            "hash": "a1aa7912168c9d1b05e611906bc21b8b9be3935822aead36d12a1da363150b7d",
             "pre_install": [
                 "if(!(Test-Path \"$persist_dir\\mame.ini\")) {",
                 "   Start-Process \"$dir\\mame.exe\" -WorkingDirectory \"$dir\" -ArgumentList \"-createconfig\"",
@@ -67,8 +67,9 @@
         "plugin.ini"
     ],
     "checkver": {
-        "github": "https://github.com/mamedev/mame",
-        "regex": "MAME ([\\d.]+)"
+        "github": "https://api.github.com/repos/mamedev/mame/releases/latest",
+        "jsonpath": "$.name",
+        "regex": "^MAME ([\\d.]+)$"
     },
     "autoupdate": {
         "architecture": {
