@@ -1,5 +1,5 @@
 {
-    "version": "20261128-g47b2db4",
+    "version": "20261129-g5030894",
     "description": "Fast PlayStation 1 emulator (preview build)",
     "homepage": "https://www.duckstation.org/",
     "license": {
@@ -17,7 +17,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-x64-release.zip",
-            "hash": "aab21517347bfccf65129eac8498f6789855428ee036ec7b31c6974ca6cbfb86",
+            "hash": "5d9006427abf5c5c89eaa60e4c8acba2498c0dd0eb38b906bd5debc0490ef9ff",
             "post_install": [
                 "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
                 "echo \"update bin/shortcuts\"",
@@ -35,7 +35,7 @@
         },
         "arm64": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-arm64-release.zip",
-            "hash": "a6e6d49c7a3bbe3dd4961f5213fda91cad11a620c65ef883d7d6b098ae38448c",
+            "hash": "a2c0bdaf14df5638ad9b1ad8ced6a4a4340426ba03cf9e88837ba88a64456cf6",
             "post_install": [
                 "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
                 "echo \"update bin/shortcuts\"",
