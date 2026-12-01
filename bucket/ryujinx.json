@@ -12,8 +12,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/1.4.0/ryujinx-1.4.0-win_x64.zip",
-            "hash": "e0af45d3aa00ca05efba2fed9cab5016fa2e303c9f20c5aff8028b5a10823a61"
+            "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/1.4.0/ryujinx-1.4.0-win_x64.7z",
+            "hash": "3a7c0ccf261f6433f55dae5705ac0ab18e568036a13a12da123b0708df0db8d7"
+        },
+        "arm64": {
+            "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/1.4.0/ryujinx-1.4.0-win_arm64.7z",
+            "hash": "c4f35ce6b2d15ada39d0da4738d38bded42f90f22dd87ecccf0f1bf0dcf15898"
         }
     },
     "extract_dir": "publish",
@@ -42,7 +46,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/$version/ryujinx-$version-win_x64.zip"
+                "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/$version/ryujinx-$version-win_x64.7z"
+            },
+            "arm64": {
+                "url": "https://git.ryujinx.app/ryubing/ryujinx/releases/download/$version/ryujinx-$version-win_arm64.7z"
             }
         }
     }
