@@ -1,5 +1,5 @@
 {
-    "version": "0.1.0-rc4",
+    "version": "20261201161843-9730826",
     "description": "Open source Nintendo Switch 2 emulator (forked from Eden)",
     "homepage": "https://eglantine-emu.org/",
     "license": {
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Eglantine-Community/Eglantine/releases/download/v0.1.0-rc4/eglantine-windows-x86_64-pgo.zip",
-            "hash": "c15e0edce723cbbe4d8d3d02604cfc9fc037ec41af3531979cae16c80abec473"
+            "url": "https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261201/eglantine-windows-x86_64-pgo.zip",
+            "hash": "67972880ec57eb37041c2b6c4b98d2beebd2c1d566b33cf75f170be1c139ce43"
         }
     },
     "pre_install": [
@@ -33,7 +33,13 @@
         "   }",
         "}"
     ],
-    "bin": "eglantine.exe",
+    "bin": [
+        "eglantine.exe",
+        [
+            "eden-cli.exe",
+            "eglantine-cli"
+        ]
+    ],
     "shortcuts": [
         [
             "eglantine.exe",
@@ -42,13 +48,19 @@
     ],
     "persist": "user",
     "checkver": {
-        "github": "https://api.github.com/repos/Eglantine-Community/Eglantine/releases/latest",
-        "regex": "v([\\d]+(?:\\.[\\d]+)+(?:-[A-Za-z\\d.-]+)?)"
+        "github": "https://api.github.com/repos/Eglantine-Community/Eglantine/releases",
+        "script": [
+            "$release = (ConvertFrom-Json $page).Where({ $_.tag_name -like 'daily-*' })[0]",
+            "$time = ([datetime]$release.published_at).ToUniversalTime().ToString('yyyyMMddHHmmss')",
+            "Write-Output \"$time $($release.tag_name) $($release.target_commitish)\""
+        ],
+        "regex": "(?<time>\\d{14}) daily-(?<date>\\d{8}) (?<commit>[a-f\\d]{7})",
+        "replace": "${time}-${commit}"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Eglantine-Community/Eglantine/releases/download/v$version/eglantine-windows-x86_64-pgo.zip"
+                "url": "https://github.com/Eglantine-Community/Eglantine/releases/download/daily-$matchDate/eglantine-windows-x86_64-pgo.zip"
             }
         }
     }
