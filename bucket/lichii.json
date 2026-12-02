@@ -1,5 +1,5 @@
 {
-    "version": "228",
+    "version": "457",
     "description": "Open source Nintendo Switch 2 emulator (forked from Eglantine)",
     "homepage": "https://github.com/zortos293/Lichii",
     "license": {
@@ -15,8 +15,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zortos293/Lichii/releases/download/build-228/lichii-windows-x86_64-pgo.zip",
-            "hash": "0f57a7f6a40944e155c2bde12aed536e69c4903afa41bd8ebe2744ab8128ac04"
+            "url": "https://github.com/zortos293/Lichii/releases/download/build-457/lichii-windows-x86_64-pgo.zip",
+            "hash": "5a9d23f41884b750a801597face3bdfb3f5593ef151d0694b0e91d3b167a6388"
         }
     },
     "pre_install": [
@@ -36,7 +36,13 @@
         "   }",
         "}"
     ],
-    "bin": "lichii.exe",
+    "bin": [
+        "lichii.exe",
+        [
+            "eden-cli.exe",
+            "lichii-cli"
+        ]
+    ],
     "shortcuts": [
         [
             "lichii.exe",
