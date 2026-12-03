@@ -37,6 +37,9 @@
     ],
     "persist": [
         "cache",
+        "cache0",
+        "cache1",
+        "config",
         "content",
         "xenia.config.toml"
     ],
