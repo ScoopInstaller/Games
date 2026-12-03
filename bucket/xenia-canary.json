@@ -49,9 +49,12 @@
     ],
     "persist": [
         "cache",
+        "cache0",
+        "cache1",
         "cache_host",
         "content",
         "patches",
+        "plugins",
         "screenshots",
         "recent.toml",
         "xenia-canary.config.toml"

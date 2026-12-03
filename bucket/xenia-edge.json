@@ -38,11 +38,15 @@
     "persist": [
         "cache",
         "cache_host",
+        "compatibility",
         "config",
         "content",
         "library",
         "patches",
+        "plugins",
         "screenshots",
+        "system",
+        "xefu",
         "xenia-edge.config.toml"
     ],
     "checkver": "github",
