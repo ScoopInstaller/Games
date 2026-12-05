@@ -28,7 +28,7 @@
     ],
     "checkver": {
         "github": "https://github.com/drakewill-CRL/ROMSorter",
-        "regex": "tag/(release\\d+)"
+        "regex": "(release\\d+)"
     },
     "autoupdate": {
         "url": "https://github.com/drakewill-CRL/ROMSorter/releases/download/$version/ROMSorter-$version.zip"
