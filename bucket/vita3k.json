@@ -1,31 +1,44 @@
 {
-    "version": "4541-825a2ff",
+    "version": "4544-000f7f87",
     "description": "Experimental PlayStation Vita emulator",
     "homepage": "https://vita3k.org",
     "license": "GPL-2.0-only",
-    "suggest": {
-        "vcredist": "extras/vcredist2022",
-        "PS Vita Firmware": "games/psv-system-software"
-    },
     "notes": [
         "ATTENTION: Vita3K requires official PS Vita firmware to function.",
         "Install the psv-system-software package.",
-        "You must still manually load PSVUPDAT.PUP and PSP2UPDAT.PUP through Vita3K",
+        "You must still manually load PSVUPDAT.PUP and PSP2UPDAT.PUP",
         "See the quickstart guide for further instructions: https://vita3k.org/quickstart"
     ],
+    "depends": "psv-system-software",
+    "suggest": {
+        "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip",
-            "hash": "3b116058ede3f2f038cb228a5af64d3def2d4f59757ce64df433fea0029d4519"
+            "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4544/vita3k-4544-000f7f87-windows-x86_64.7z",
+            "hash": "569c5ef64cce9bd63e9dd369217159157360791845a3af86e377eeb733f5213b"
         },
         "arm64": {
-            "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip",
-            "hash": "b66dc30f679d2c63afa80b05df07be468de10272619955c8d25fc35d2f5e59c3"
+            "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4544/vita3k-4544-000f7f87-windows-arm64.7z",
+            "hash": "3db72d9e1264fb08d48bb9a41f440118fb617395ad23d3a38eeedec1fb6b0f87"
         }
     },
     "pre_install": [
-        "if (!(Test-Path \"$persist_dir\\config.yml\")) {",
-        "   New-Item \"$dir\\config.yml\" | Out-Null",
+        "if (!(Test-Path \"$persist_dir\\portable\")) {",
+        "   New-Item \"$persist_dir\\portable\" -ItemType Directory -Force | Out-Null",
+        "   foreach ($item in 'cache', 'config.yml') {",
+        "       if (Test-Path \"$persist_dir\\$item\") { Move-Item \"$persist_dir\\$item\" \"$persist_dir\\portable\" }",
+        "   }",
+        "   if (Test-Path \"$env:APPDATA\\Vita3K\\Vita3K\") {",
+        "       Write-Host \"Migrating AppData...\" -ForegroundColor Yellow",
+        "       New-Item \"$persist_dir\\portable\\fs\" -ItemType Directory | Out-Null",
+        "       Copy-Item -Path \"$env:APPDATA\\Vita3K\\Vita3K\\*\" -Destination \"$persist_dir\\portable\\fs\" -Recurse",
+        "       Remove-Item -Path \"$env:APPDATA\\Vita3K\" -Recurse",
+        "   }",
+        "   $config = \"$persist_dir\\portable\\config.yml\"",
+        "   $lines = @()",
+        "   if (Test-Path $config) { $lines = @([IO.File]::ReadAllLines($config) -notmatch '^(check-for-updates(-mode)?:|\\.\\.\\.$)') }",
+        "   [IO.File]::WriteAllLines($config, [string[]]($lines + 'check-for-updates-mode: 0'))",
         "}"
     ],
     "bin": "Vita3K.exe",
@@ -35,35 +48,19 @@
             "Vita3K"
         ]
     ],
-    "persist": [
-        "cache",
-        "config.yml"
-    ],
+    "persist": "portable",
     "checkver": {
-        "script": [
-            "$url = 'https://github.com/Vita3K/Vita3K/releases/tag/continuous'",
-            "$build_regex = 'Vita3K Build: (\\d+)'",
-            "$commit_regex = 'Corresponding commit: ([a-f0-9]{7})'",
-            "",
-            "$cont = (Invoke-WebRequest $url -UseBasicParsing).Content",
-            "",
-            "if(!($cont -match $build_regex)) { error \"Could match '$build_regex' on '$url'\"; break }",
-            "$build_number = $matches[1]",
-            "if(!($cont -match $commit_regex)) { error \"Could match '$commit_regex' on '$url'\"; break }",
-            "$commit_sha = $matches[1]",
-            "",
-            "$script_ver = \"$build_number-$commit_sha\"",
-            "Write-Output $script_ver"
-        ],
-        "regex": "(\\d+-[a-f0-9]{7})"
+        "github": "https://api.github.com/repos/Vita3K/Vita3K-builds/releases/latest",
+        "jsonpath": "$.assets[*].name",
+        "regex": "vita3k-(\\d+-[a-f\\d]+)-windows-x86_64\\.7z"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip"
+                "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/$majorVersion/vita3k-$version-windows-x86_64.7z"
             },
             "arm64": {
-                "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip"
+                "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/$majorVersion/vita3k-$version-windows-arm64.7z"
             }
         }
     }
