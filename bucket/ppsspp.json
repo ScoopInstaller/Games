@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://ppsspp.org/files/2_0/ppsspp_win.zip",
-            "hash": "cfef2a93b6f3437f30c5f93988d5a4ce69a3fb798ab3910e6407c5aa6c2359c7",
+            "hash": "e25418b269f38dc6ccc4076bba0e7409c6f4ab97164dd7dc0d6e61ae7b6bf642",
             "shortcuts": [
                 [
                     "PPSSPPWindows64.exe",
@@ -16,7 +16,7 @@
         },
         "32bit": {
             "url": "https://ppsspp.org/files/2_0/ppsspp_win.zip",
-            "hash": "cfef2a93b6f3437f30c5f93988d5a4ce69a3fb798ab3910e6407c5aa6c2359c7",
+            "hash": "e25418b269f38dc6ccc4076bba0e7409c6f4ab97164dd7dc0d6e61ae7b6bf642",
             "shortcuts": [
                 [
                     "PPSSPPWindows.exe",
