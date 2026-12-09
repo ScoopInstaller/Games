@@ -1,5 +1,5 @@
 {
-    "version": "20261125233646-657546a",
+    "version": "20261207.1",
     "description": "Xbox 360 Emulator Research Project (xenia-canary fork)",
     "homepage": "https://github.com/has207/xenia-edge/",
     "license": {
@@ -11,8 +11,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/has207/xenia-edge/releases/download/657546a/xenia_edge_windows.zip",
-            "hash": "fb47cb34f21692314eddb869d304260c3174e14afc01b7afa18cf051c77ce171"
+            "url": "https://github.com/has207/xenia-edge/releases/download/20261207.1/xenia_edge_20261207.1_windows.zip",
+            "hash": "01ad196282c7026a83c1ac7ed4b2a395e0b06338734978b2c661a04cf1ba0d32"
         }
     },
     "pre_install": [
@@ -38,29 +38,22 @@
     "persist": [
         "cache",
         "cache_host",
+        "compatibility",
         "config",
         "content",
         "library",
         "patches",
+        "plugins",
         "screenshots",
+        "system",
+        "xefu",
         "xenia-edge.config.toml"
     ],
-    "checkver": {
-        "url": "https://github.com/has207/xenia-edge/releases.atom",
-        "script": [
-            "$xml = [xml]$page",
-            "$entry = ($xml.feed.entry | Sort-Object -Descending { $_.updated })[0]",
-            "$updated = $entry.updated",
-            "$commit = ($entry.link.href -split '/')[-1]",
-            "Write-Output \"$updated $commit\""
-        ],
-        "regex": "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})T(?<hour>\\d{2}):(?<minute>\\d{2}):(?<second>\\d{2})Z (?<commit>[a-f0-9]+)",
-        "replace": "${year}${month}${day}${hour}${minute}${second}-${commit}"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/has207/xenia-edge/releases/download/$matchCommit/xenia_edge_windows.zip"
+                "url": "https://github.com/has207/xenia-edge/releases/download/$version/xenia_edge_$version_windows.zip"
             }
         }
     }
