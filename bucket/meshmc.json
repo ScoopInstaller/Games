@@ -2,7 +2,7 @@
     "version": "12.0",
     "description": "An open source Minecraft launcher with the ability to manage multiple instances, accounts and mods.",
     "homepage": "https://projecttick.org/",
-    "license": "Apache-2.0,MS-PL",
+    "license": "Apache-2.0 AND MS-PL",
     "url": "https://github.com/Project-Tick/MeshMC-Archive/releases/download/build-22/MeshMC-build-22-win32.zip",
     "hash": "180e65d65102305c43bc08531bf0cac9547a0f98b39171352396107919e0e094",
     "extract_dir": "MeshMC",
