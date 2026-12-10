@@ -1,5 +1,5 @@
 {
-    "version": "20261201161843-9730826",
+    "version": "20261209042729-aeb37f6",
     "description": "Open source Nintendo Switch 2 emulator (forked from Eden)",
     "homepage": "https://eglantine-emu.org/",
     "license": {
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261201/eglantine-windows-x86_64-pgo.zip",
-            "hash": "67972880ec57eb37041c2b6c4b98d2beebd2c1d566b33cf75f170be1c139ce43"
+            "url": "https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261209/eglantine-windows-x86_64-pgo.zip",
+            "hash": "ba78af9e237c0fe5460e5f1c01cc48777f7c8368fb5f1bfd44dca1d034c7e4b8"
         }
     },
     "pre_install": [
