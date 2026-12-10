@@ -7,13 +7,13 @@
     "license": "GPL-3.0-only",
     "shortcuts": [
         [
-            "Resources\\Bin\\XXMI Launcher.exe",
+            "Resources/Bin/XXMI Launcher.exe",
             "XXMI Launcher"
         ]
     ],
     "bin": [
         [
-            "Resources\\Bin\\XXMI Launcher.exe",
+            "Resources/Bin/XXMI Launcher.exe",
             "xxmi"
         ]
     ],
@@ -40,7 +40,9 @@
     "post_install": [
         "$f=\"$dir/Backups/XXMI Launcher Config.json\"",
         "$g=\"$dir/XXMI Launcher Config.json\"",
-        "if ((Test-Path $f) -and !(Test-Path $g)) { cp $f $g }"
+        "if ( (Test-Path -LiteralPath $f) -and",
+        "    !(Test-Path -LiteralPath $g) )",
+        "    { Copy-Item -LiteralPath $f $g }"
     ],
     "checkver": {
         "github": "https://github.com/SpectrumQT/XXMI-Launcher"
