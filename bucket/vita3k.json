@@ -16,11 +16,11 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip",
-            "hash": "bd4ec65a32bcbeaa77b4203d830b9d20df84d7e1779ee3706832dd09dd48fb28"
+            "hash": "f68a4a4afb896755c4d139b27de2a8da2d4751db8b79b9c48778fe82a2e2913e"
         },
         "arm64": {
             "url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip",
-            "hash": "bd15f1d4aa639e7b6876395b3654ea88fd05d18b99b35e262d43fd36d590cedf"
+            "hash": "60132f6067dc320e78612170d97fd0028f45de50680a9c1b84a88b615c01082e"
         }
     },
     "pre_install": [
