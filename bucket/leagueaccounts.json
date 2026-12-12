@@ -1,0 +1,26 @@
+{
+    "version": "3.5.4",
+    "description": "League of Legends and Teamfight Tactics account switcher with one-click login and live rank fetching",
+    "homepage": "https://github.com/Tariolle/LeagueAccounts",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com",
+            "hash": "83dee8a693619cec7912f98e404d3b64817d78093a8ce2df2409c8247d2b1114"
+        }
+    },
+    "shortcuts": [
+        [
+            "LeagueAccounts.exe",
+            "League Accounts"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com"
+            }
+        }
+    }
+}
