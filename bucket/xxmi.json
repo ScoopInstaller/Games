@@ -2,19 +2,19 @@
     "version": "2.5.0",
     "description": "Modding Platform for GI, HSR, WW and ZZZ",
     "homepage": "https://github.com/SpectrumQT/XXMI-Launcher",
+    "license": "GPL-3.0-only",
     "url": "https://github.com/SpectrumQT/XXMI-Launcher/releases/download/v2.5.0/XXMI-Launcher-Portable-v2.5.0.zip",
     "hash": "b519f223c8fa9493ecfae0661524d281d8086041d4413fcef0223dfb80d30493",
-    "license": "GPL-3.0-only",
-    "shortcuts": [
-        [
-            "Resources/Bin/XXMI Launcher.exe",
-            "XXMI Launcher"
-        ]
-    ],
     "bin": [
         [
             "Resources/Bin/XXMI Launcher.exe",
             "xxmi"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Resources/Bin/XXMI Launcher.exe",
+            "XXMI Launcher"
         ]
     ],
     "persist": [
