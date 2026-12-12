@@ -5,8 +5,8 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com",
-            "hash": "83dee8a693619cec7912f98e404d3b64817d78093a8ce2df2409c8247d2b1114"
+            "url": "https://github.com/Tariolle/LeagueAccounts/releases/download/v3.5.4/LeagueAccounts.exe",
+            "hash": "f63b685d1d3967520bcbb705cc175efa364d773724061d51d938a2c6d104e7ea"
         }
     },
     "shortcuts": [
@@ -19,7 +19,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com"
+                "url": "https://github.com/Tariolle/LeagueAccounts/releases/download/v$version/LeagueAccounts.exe"
             }
         }
     }
