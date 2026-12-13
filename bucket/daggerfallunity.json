@@ -1,16 +1,16 @@
 {
-    "version": "1.1.1",
+    "version": "1.1.1-cve-2025",
     "description": "Open source recreation of Daggerfall in the Unity engine",
     "homepage": "https://github.com/Interkarma/daggerfall-unity",
     "license": "MIT",
     "architecture": {
         "32bit": {
-            "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1/dfu_windows_32bit-v1.1.1.zip",
-            "hash": "fe9b7c5a2949805f4a4840ed9d4e800e6de7b5bad97c829b9b78254dcb34ab1e"
+            "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1-cve-2025/dfu_windows_32bit-v1.1.1.zip",
+            "hash": "757b648b754e1a28c889c0ee473bd05da18e690a7f9fd6e8d2b4ab1ca36dd23a"
         },
         "64bit": {
-            "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1/dfu_windows_64bit-v1.1.1.zip",
-            "hash": "a2584d57e7d9b0ba3cdde9b75b0db2a818b5327af657b2833c03759148fe557e"
+            "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1-cve-2025/dfu_windows_64bit-v1.1.1.zip",
+            "hash": "b4eb2620cdf31f973ed1105d06be8a31f21796915d65c253a93eeb02cb1d64bd"
         }
     },
     "pre_install": "New-Item -ItemType File \"$dir\\Portable.txt\" | Out-Null",
@@ -34,14 +34,17 @@
         "DaggerfallUnity_Data\\StreamingAssets\\GameFiles",
         "DaggerfallUnity_Data\\StreamingAssets\\Mods"
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://api.github.com/repos/Interkarma/daggerfall-unity/releases/latest",
+        "regex": "v([\\w.-]+)"
+    },
     "autoupdate": {
         "architecture": {
             "32bit": {
-                "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v$version/dfu_windows_32bit-v$version.zip"
+                "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v$version/dfu_windows_32bit-v$matchHead.zip"
             },
             "64bit": {
-                "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v$version/dfu_windows_64bit-v$version.zip"
+                "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v$version/dfu_windows_64bit-v$matchHead.zip"
             }
         }
     }
