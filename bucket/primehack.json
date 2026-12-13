@@ -1,5 +1,5 @@
 {
-    "version": "1.0.8",
+    "version": "1.0.9",
     "description": "A fork of Dolphin emulator that brings enhancements for Metroid Prime games",
     "homepage": "https://github.com/shiiion/dolphin",
     "license": {
@@ -9,18 +9,18 @@
     "suggest": {
         "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
     },
-    "url": "https://github.com/shiiion/dolphin/releases/download/1.0.8/PrimeHack.Release.v1.0.8a.zip",
-    "hash": "75efeb5fc0ba74c8e41e91f4fb396b1d1c1688158517c3ec0b58bd4358e1efc8",
+    "url": "https://github.com/shiiion/dolphin/releases/download/1.0.9/PrimeHack.v1.0.9.zip",
+    "hash": "530569c46b1b7ea70f317887e36256fcc9fcc3a3be0dcc72dd435809487515af",
     "post_install": "Set-Content -Value $null -Path \"$dir\\portable.txt\"",
     "bin": [
         [
-            "Dolphin.exe",
+            "PrimeHack.exe",
             "primehack"
         ]
     ],
     "shortcuts": [
         [
-            "Dolphin.exe",
+            "PrimeHack.exe",
             "PrimeHack"
         ]
     ],
@@ -29,6 +29,6 @@
         "github": "https://github.com/shiiion/dolphin"
     },
     "autoupdate": {
-        "url": "https://github.com/shiiion/dolphin/releases/download/v$version/PrimeHack.Release.v$versiona.zip"
+        "url": "https://github.com/shiiion/dolphin/releases/download/$version/PrimeHack.v$version.zip"
     }
 }
