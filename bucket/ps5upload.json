@@ -1,16 +1,16 @@
 {
-    "version": "13.1.32",
+    "version": "13.1.35",
     "description": "A fast, reliable homebrew and game uploader for jailbroken PS5s",
     "homepage": "https://github.com/phantomptr/ps5upload",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/PS5Upload-13.1.32-win-x64.zip",
-            "hash": "14268814288d325649e9e60dd45a358e1e8e18bf2017841a229410f25c16393a"
+            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/PS5Upload-13.1.35-win-x64.zip",
+            "hash": "4135b2a982ea334a54e6d6608373dcc5c2185149b213d2821491662dcd3e9ee8"
         },
         "arm64": {
-            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.32/PS5Upload-13.1.32-win-arm64.zip",
-            "hash": "f7b84c914f6a783b7319b09c2f9a58b6f2fc0fee308fb55600009bb648245e2a"
+            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.35/PS5Upload-13.1.35-win-arm64.zip",
+            "hash": "507b4bfd053dfb8f630586bcb342db4f2f9601617621f1bde83311880da856f9"
         }
     },
     "shortcuts": [
