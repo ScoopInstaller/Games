@@ -17,17 +17,34 @@
             "xxmi"
         ]
     ],
+    "pre_install": [
+        "if ((Test-Path -LiteralPath \"$persist_dir\\XXMI.json\" -PathType Container) -and !(Get-ChildItem -LiteralPath \"$persist_dir\\XXMI.json\" -Force)) {",
+        "    Remove-Item -LiteralPath \"$persist_dir\\XXMI.json\" -Force",
+        "}",
+        "if (!(Test-Path -LiteralPath \"$dir\\XXMI Launcher Config.json\")) {",
+        "    if (Test-Path -LiteralPath \"$persist_dir\\XXMI.json\" -PathType Leaf) {",
+        "        Copy-Item -LiteralPath \"$persist_dir\\XXMI.json\" -Destination \"$dir\\XXMI Launcher Config.json\" -Force",
+        "    } else {",
+        "        Set-Content -LiteralPath \"$dir\\XXMI Launcher Config.json\" -Value '{}' -Encoding ascii -NoNewline",
+        "    }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "if ((Test-Path -LiteralPath \"$persist_dir\\XXMI.json\" -PathType Container) -and !(Get-ChildItem -LiteralPath \"$persist_dir\\XXMI.json\" -Force)) {",
+        "    Remove-Item -LiteralPath \"$persist_dir\\XXMI.json\" -Force",
+        "}",
+        "if (Test-Path -LiteralPath \"$dir\\XXMI Launcher Config.json\" -PathType Leaf) {",
+        "    Copy-Item -LiteralPath \"$dir\\XXMI Launcher Config.json\" -Destination \"$persist_dir\\XXMI.json.new\" -Force",
+        "    Move-Item -LiteralPath \"$persist_dir\\XXMI.json.new\" -Destination \"$persist_dir\\XXMI.json\" -Force",
+        "}"
+    ],
     "persist": [
         "EFMI",
         "GIMI",
         "HIMI",
         "SRMI",
         "WWMI",
-        "ZZMI",
-        [
-            "XXMI Launcher Config.json",
-            "XXMI.json"
-        ]
+        "ZZMI"
     ],
     "checkver": {
         "github": "https://github.com/SpectrumQT/XXMI-Launcher"
