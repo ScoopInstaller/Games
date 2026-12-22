@@ -1,18 +1,18 @@
 {
-    "version": "0.9.25",
+    "version": "0.9.26",
     "description": "Open source engine for the golf course building game SimGolf, with its own free graphics and sounds",
     "homepage": "https://github.com/crspytopgn/opensgolf",
     "license": "GPL-2.0-or-later",
     "notes": "Saves and settings are in %APPDATA%\\OpenSGolf. Update with 'scoop update opensgolf' rather than the game's own Update now, so that Scoop knows the version installed.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/crspytopgn/opensgolf/releases/download/v0.9.25/opensgolf-windows.zip",
-            "hash": "3b718439534ee0345c2b19ad93a7a3bc6684c3f6f43e8a05e85e030f2c944224",
+            "url": "https://github.com/crspytopgn/opensgolf/releases/download/v0.9.26/opensgolf-windows.zip",
+            "hash": "6ad5f7e2ac2080d6db2c9a6c9bbda0d881155b5b35b63023edefda0dad079fc6",
             "extract_dir": "opensgolf-windows"
         },
         "arm64": {
-            "url": "https://github.com/crspytopgn/opensgolf/releases/download/v0.9.25/opensgolf-windows-arm64.zip",
-            "hash": "24bf951d51fe3a4586513af5ea1974d46c38146c04a20a19a3eccecd854b472d",
+            "url": "https://github.com/crspytopgn/opensgolf/releases/download/v0.9.26/opensgolf-windows-arm64.zip",
+            "hash": "28cc19ba8877f1a17ab1be9977ed976926bd2d022814af74d9b95b6a46a0e194",
             "extract_dir": "opensgolf-windows-arm64"
         }
     },
