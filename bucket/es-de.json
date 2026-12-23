@@ -1,7 +1,7 @@
 {
     "version": "3.5.0",
     "description": "EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform collection",
-    "homepage": "https://gitlab.com/es-de/emulationstation-de",
+    "homepage": "https://es-de.org",
     "license": "MIT",
     "notes": "Check out this issue to solve HDR problems: https://gitlab.com/es-de/emulationstation-de/-/issues/1880",
     "suggest": {
@@ -9,7 +9,7 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://gitlab.com/es-de/emulationstation-de/-/package_files/357718057/download#/dl.7z",
+            "url": "https://packages.es-de.org/release/3.5.0/ES-DE_3.5.0-x64_Portable.zip#/dl.7z",
             "hash": "0231edd066a36a9d22d280631cda6b6c1b2afa6dca699bef20e4956a624b7801"
         }
     },
@@ -57,14 +57,13 @@
         "ROMs"
     ],
     "checkver": {
-        "url": "https://gitlab.com/api/v4/projects/18817634/releases/permalink/latest",
-        "jsonpath": "$..links[?(@.name =~ /.*x64_Portable\\.zip/)]",
-        "regex": "(?s)ES-DE_([\\d.]+)-x64_Portable\\.zip.*?/package_files/(?<url>[^\"]+)"
+        "url": "https://es-de.org",
+        "regex": "ES-DE_([\\d.]+)-x64_Portable\\.zip"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gitlab.com/es-de/emulationstation-de/-/package_files/$matchUrl#/dl.7z"
+                "url": "https://packages.es-de.org/release/$version/ES-DE_$version-x64_Portable.zip#/dl.7z"
             }
         }
     }
