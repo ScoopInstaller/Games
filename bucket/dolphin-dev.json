@@ -1,5 +1,5 @@
 {
-    "version": "2609-407",
+    "version": "2609-436",
     "description": "A Nintendo GameCube and Wii emulator, with enhancements and Netplay. (development version)",
     "homepage": "https://dolphin-emu.org/",
     "license": {
@@ -11,13 +11,13 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://dl.dolphin-emu.org/builds/a0/fd/dolphin-master-2609-407-x64.7z",
-            "hash": "3a684d935c9638f5bc1b2d3cc963e1385384d52da49c6e4e7a615fea4087b3cc",
+            "url": "https://dl.dolphin-emu.org/builds/93/38/dolphin-master-2609-436-x64.7z",
+            "hash": "153c8f30f250833d5c43ae8595a7fdc7ca3789e7b99e4ba6c51d7e0262ba96a9",
             "extract_dir": "Dolphin-x64"
         },
         "arm64": {
-            "url": "https://dl.dolphin-emu.org/builds/61/cf/dolphin-master-2609-407-arm64.7z",
-            "hash": "161ba7a299fc0cb40ea27f4146ff2a93062c5cf513a593826954b42ff89291f7",
+            "url": "https://dl.dolphin-emu.org/builds/04/69/dolphin-master-2609-436-arm64.7z",
+            "hash": "e5dafa8accb9dba76f27a41b53e0635cc293566d1ef7ec1aa06e8469de4a9f46",
             "extract_dir": "Dolphin-ARM64"
         }
     },
