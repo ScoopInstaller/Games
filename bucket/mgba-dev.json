@@ -1,5 +1,5 @@
 {
-    "version": "9240-20261222",
+    "version": "9243-20261224",
     "description": "A fast, accurate, and portable GBA emulator (development version)",
     "homepage": "https://mgba.io/",
     "license": {
@@ -8,14 +8,14 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-22-win32-9240-d77f1f6be967d6b13d4a2798f0a24196194bbc29.7z",
-            "hash": "3f9db87f18eb7e9f9ed2acb8978f63c42547f08f8f5cbddd1c6a16a3dff6cd34",
-            "extract_dir": "mGBA-build-2026-12-22-win32-9240-d77f1f6be967d6b13d4a2798f0a24196194bbc29"
+            "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-24-win32-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59.7z",
+            "hash": "7f35d08851dfbdd931c308a0c7fe56b4a7f79cd2a65b8f3d6d6b5afdea651147",
+            "extract_dir": "mGBA-build-2026-12-24-win32-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59"
         },
         "64bit": {
-            "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-22-win64-9240-d77f1f6be967d6b13d4a2798f0a24196194bbc29.7z",
-            "hash": "d52f9dca812d2b1b397118d6779201bc699b4b06706dc9684cf98f3e9e92d4cd",
-            "extract_dir": "mGBA-build-2026-12-22-win64-9240-d77f1f6be967d6b13d4a2798f0a24196194bbc29"
+            "url": "https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-24-win64-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59.7z",
+            "hash": "1deba30f3f4202dde7fb118320d321b7a944fe491964bbe1694012b54aeb5594",
+            "extract_dir": "mGBA-build-2026-12-24-win64-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59"
         }
     },
     "pre_install": [
