@@ -1,5 +1,5 @@
 {
-    "version": "20261225.0",
+    "version": "20261225.2",
     "description": "Xbox 360 Emulator Research Project (xenia-canary fork)",
     "homepage": "https://github.com/has207/xenia-edge/",
     "license": {
@@ -11,8 +11,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/has207/xenia-edge/releases/download/20261225.0/xenia_edge_20261225.0_windows.zip",
-            "hash": "24c0417c4534c383897671497675c0f6ae502613431e7be36b8d9b9e604bff8f"
+            "url": "https://github.com/has207/xenia-edge/releases/download/20261225.2/xenia_edge_20261225.2_windows.zip",
+            "hash": "391617023192e0b92018c22d5a0b47767840b15f9a1a93bad46d58f9ae05b950"
         }
     },
     "pre_install": [
