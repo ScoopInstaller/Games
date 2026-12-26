@@ -1,17 +1,17 @@
 {
-    "version": "20260522-132e59d",
+    "version": "20260813-32a1cb9",
     "description": "Decompiled and PC-modded build of Nintendo 64's Perfect Dark",
     "homepage": "https://github.com/fgsfdsfgs/perfect_dark",
     "license": "MIT",
     "architecture": {
         "64bit": {
             "url": "https://github.com/fgsfdsfgs/perfect_dark/releases/download/ci-dev-build/pd-x86_64-windows.zip",
-            "hash": "sha256:0162398691c9e1e90bda303d16b8ca8aa82afb58139b0a78a334ff7ac3884e01",
+            "hash": "56e6a2f8bad36bd90f0d396c1d525b953adcc1a20157f594b90a7530d58258d3",
             "extract_dir": "pd-x86_64-windows"
         },
         "32bit": {
             "url": "https://github.com/fgsfdsfgs/perfect_dark/releases/download/ci-dev-build/pd-i686-windows.zip",
-            "hash": "sha256:365df7e4a14fd1f6c7d6fd40d960d71ced9657019231867458f9d5f6f7d492f3",
+            "hash": "685eb52755e4f71269a1af7ccc76f5f5921c211a4624572e3e0b91bd0afe4ab7",
             "extract_dir": "pd-i686-windows"
         }
     },
@@ -70,7 +70,7 @@
         "script": [
             "$api = 'https://api.github.com/repos/fgsfdsfgs/perfect_dark/releases/tags/ci-dev-build'",
             "$data = (Invoke-WebRequest $api -UseBasicParsing | ConvertFrom-Json)",
-            "$commit = $data.target_commitish",
+            "$commit = (Invoke-WebRequest 'https://api.github.com/repos/fgsfdsfgs/perfect_dark/git/ref/tags/ci-dev-build' -UseBasicParsing | ConvertFrom-Json).object.sha",
             "$short = $commit.Substring(0, 7)",
             "$date = ([datetime]$data.updated_at).ToString('yyyyMMdd')",
             "$version = \"$date-$short\"",
