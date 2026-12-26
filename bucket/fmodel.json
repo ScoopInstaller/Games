@@ -1,10 +1,10 @@
 {
-    "version": "4.4.4.0",
+    "version": "2026.11",
     "description": "Archive explorer for Unreal Engine games that uses CUE4Parse as its core parsing library, providing robust support for the latest UE4 and UE5 archive formats",
     "homepage": "https://github.com/4sval/FModel",
     "license": "GPL-3.0",
-    "url": "https://github.com/4sval/FModel/releases/download/4.4.4.0/FModel.zip",
-    "hash": "3e53ba7f3504caa1d474858f4f7a395612abd253314fc4cd62c99ddfc1bda52d",
+    "url": "https://github.com/4sval/FModel/releases/download/nov-2026/FModel.zip",
+    "hash": "209bef15402dd58010cdb6bad03a799471f2100d671f8d5a52c1e613549b7de1",
     "bin": "FModel.exe",
     "shortcuts": [
         [
@@ -13,10 +13,16 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/4sval/FModel"
+        "script": [
+            "$tag = (Invoke-RestMethod 'https://api.github.com/repos/4sval/FModel/releases/latest').tag_name",
+            "$month, $year = $tag -split '-'",
+            "$number = [datetime]::ParseExact($month, 'MMM', [Globalization.CultureInfo]::InvariantCulture).Month",
+            "'{0}.{1:D2} {2}' -f $year, $number, $tag"
+        ],
+        "regex": "(?<version>[\\d.]+) (?<tag>[\\w-]+)"
     },
     "autoupdate": {
-        "url": "https://github.com/4sval/FModel/releases/download/$version/FModel.zip"
+        "url": "https://github.com/4sval/FModel/releases/download/$matchTag/FModel.zip"
     },
     "persist": "Output"
 }
