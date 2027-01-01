@@ -1,5 +1,5 @@
 {
-    "version": "2025.8.25.24",
+    "version": "2026.10.19.270",
     "description": "An unofficial Minecraft Bedrock for Windows Launcher",
     "homepage": "https://bedrocklauncher.github.io/",
     "license": "GPL-3.0-only",
@@ -13,11 +13,10 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BedrockLauncher/BedrockLauncher/releases/download/2025.8.25.24/BedrockLauncher.2025.8.25.24.zip",
-            "hash": "77e50744a5ce9aabaa04350540bf9dd667db49b0a358cbb266cc26444698807f"
+            "url": "https://github.com/BedrockLauncher/BedrockLauncher/releases/download/2026.10.19.270/BedrockLauncher-2026.10.19.270.zip",
+            "hash": "d23a5e778f1250afd258da4e03d1617fe6e7b435133101f9bfd522e06b666097"
         }
     },
-    "extract_dir": "BedrockLauncher",
     "shortcuts": [
         [
             "BedrockLauncher.exe",
@@ -31,7 +30,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/BedrockLauncher/BedrockLauncher/releases/download/$version/BedrockLauncher.$version.zip"
+                "url": "https://github.com/BedrockLauncher/BedrockLauncher/releases/download/$version/BedrockLauncher-$version.zip"
             }
         }
     }
