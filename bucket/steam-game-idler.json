@@ -1,13 +1,13 @@
 {
-    "version": "6.6.1",
+    "version": "6.6.2",
     "description": "Farm Steam trading cards, manage achievements, and idle games automatically — an all-in-one alternative to ArchiSteamFarm, Steam Achievement Manager, and Idle Master",
     "homepage": "https://github.com/zevnda/steam-game-idler",
     "license": {
-        "identifier": "MIT",
+        "identifier": "Elastic-2.0",
         "url": "https://github.com/zevnda/steam-game-idler/blob/main/LICENSE"
     },
-    "url": "https://github.com/zevnda/steam-game-idler/releases/download/6.6.1/Steam.Game.Idler_6.6.1_x64-portable.zip",
-    "hash": "4dd04be4677cca75ec9aee3332d95efeb895e57374b8be2cd2997475172a1490",
+    "url": "https://github.com/zevnda/steam-game-idler/releases/download/6.6.2/Steam.Game.Idler_6.6.2_Windows_x64-portable.zip",
+    "hash": "0c42388075c8a3737ecd7da467cfaa0ee5035ac3899184c315a42294876e8ea4",
     "bin": [
         [
             "libs\\SteamUtility.exe",
@@ -24,6 +24,6 @@
         "github": "https://github.com/zevnda/steam-game-idler"
     },
     "autoupdate": {
-        "url": "https://github.com/zevnda/steam-game-idler/releases/download/$version/Steam.Game.Idler_$version_x64-portable.zip"
+        "url": "https://github.com/zevnda/steam-game-idler/releases/download/$version/Steam.Game.Idler_$version_Windows_x64-portable.zip"
     }
 }
