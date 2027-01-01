@@ -1,31 +1,34 @@
 {
-    "version": "2.11.4",
-    "description": "An alternative bootstrapper for Roblox with a bunch of extra features.",
-    "homepage": "https://bloxstraplabs.com/",
+    "version": "2.12.0",
+    "description": "An alternative bootstrapper for Roblox with a bunch of extra features (formerly Bloxstrap).",
+    "homepage": "https://corestrap.app/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/bloxstraplabs/bloxstrap/releases/download/v2.11.4/Bloxstrap-v2.11.4.exe#/Bloxstrap.exe",
-            "hash": "9ad7758093a356fe5bd9d49911aaacf766dbb9289b6f3662a8ed3242230f46b2"
+            "url": "https://github.com/selvoxel/corestrap/releases/download/v2.12.0/Corestrap-v2.12.0.exe#/Corestrap.exe",
+            "hash": "e49268780d06f5a8ae465cfcc02de386c318c9bb5700ba9a178a5130a1b79ada"
         }
     },
     "pre_install": [
-        "if ($cmd -eq 'update') { Start-Process \"$dir\\Bloxstrap.exe\" -Wait -Args @('-quiet', '-nolaunch', '-upgrade'); Remove-Item \"$dir\\Bloxstrap.exe\" }",
-        "else { Start-Process \"$dir\\Bloxstrap.exe\" -Wait -Args @('-quiet', '-nolaunch'); Remove-Item \"$dir\\Bloxstrap.exe\" }"
+        "if ($cmd -eq 'update') { Start-Process \"$dir\\Corestrap.exe\" -Wait -Args @('-quiet', '-nolaunch', '-upgrade'); Remove-Item \"$dir\\Corestrap.exe\" }",
+        "else { Start-Process \"$dir\\Corestrap.exe\" -Wait -Args @('-quiet', '-nolaunch'); Remove-Item \"$dir\\Corestrap.exe\" }"
     ],
     "pre_uninstall": [
         "if ($cmd -eq 'uninstall') {",
-        "   Start-Process \"$env:LOCALAPPDATA\\Bloxstrap\\Bloxstrap.exe\" -Wait -Args @('-quiet','-uninstall')",
-        "   Remove-Item 'HKCU:\\SOFTWARE\\Classes\\roblox\\', 'HKCU:\\SOFTWARE\\Classes\\roblox-player\\', \"$env:LOCALAPPDATA\\Bloxstrap\" -Recurse -Force",
+        "   $base = (Get-ItemProperty 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Bloxstrap' -ErrorAction SilentlyContinue).InstallLocation",
+        "   if (!$base) { $base = \"$env:LOCALAPPDATA\\Corestrap\" }",
+        "   $exe = @(\"$base\\Corestrap.exe\", \"$base\\Bloxstrap.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1",
+        "   if ($exe) { Start-Process $exe -Wait -Args @('-quiet','-uninstall') }",
+        "   Remove-Item 'HKCU:\\SOFTWARE\\Classes\\roblox\\', 'HKCU:\\SOFTWARE\\Classes\\roblox-player\\', $base -Recurse -Force -ErrorAction SilentlyContinue",
         "}"
     ],
     "checkver": {
-        "github": "https://github.com/bloxstraplabs/bloxstrap"
+        "github": "https://github.com/selvoxel/corestrap"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/bloxstraplabs/bloxstrap/releases/download/v$version/Bloxstrap-v$version.exe#/Bloxstrap.exe"
+                "url": "https://github.com/selvoxel/corestrap/releases/download/v$version/Corestrap-v$version.exe#/Corestrap.exe"
             }
         }
     }
