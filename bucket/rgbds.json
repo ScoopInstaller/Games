@@ -16,7 +16,6 @@
             "hash": "3d7dda693251331fe851acc565fc7f24fb29a10877bf8d108b635cf34159b735"
         }
     },
-    "extract_dir": "bin",
     "bin": [
         "rgbasm.exe",
         "rgbfix.exe",
