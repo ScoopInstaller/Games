@@ -2,19 +2,19 @@
     "version": "2.5.0",
     "description": "Modding Platform for GI, HSR, WW and ZZZ",
     "homepage": "https://github.com/SpectrumQT/XXMI-Launcher",
+    "license": "GPL-3.0-only",
     "url": "https://github.com/SpectrumQT/XXMI-Launcher/releases/download/v2.5.0/XXMI-Launcher-Portable-v2.5.0.zip",
     "hash": "b519f223c8fa9493ecfae0661524d281d8086041d4413fcef0223dfb80d30493",
-    "license": "GPL-3.0-only",
-    "shortcuts": [
-        [
-            "Resources\\Bin\\XXMI Launcher.exe",
-            "XXMI Launcher"
-        ]
-    ],
     "bin": [
         [
-            "Resources\\Bin\\XXMI Launcher.exe",
+            "Resources/Bin/XXMI Launcher.exe",
             "xxmi"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Resources/Bin/XXMI Launcher.exe",
+            "XXMI Launcher"
         ]
     ],
     "persist": [
@@ -25,9 +25,27 @@
         "WWMI",
         "ZZMI",
         [
-            "XXMI Launcher Config.json",
-            "XXMI.json"
+            "Backups",
+            "XXMI/Backups"
+        ],
+        [
+            "Resources/Packages",
+            "XXMI/Packages"
+        ],
+        [
+            "Themes",
+            "XXMI/Themes"
         ]
+    ],
+    "post_install": [
+        "& ( Get-Process -Id $PID ).ProcessName -nop -c { $args[0] | Set-Location",
+        "    !(Test-Path ($f = 'XXMI Launcher Config.json')) -and",
+        "    ((Test-Path Backups/$f) -and (Copy-Item Backups/$f))",
+        "    if (Test-Path Themes.original/Default -PathType Container) {",
+        "        Copy-Item Themes.original/Default -Recurse -Force Themes",
+        "        if ($?) { Remove-Item -Recurse Themes.original }",
+        "    }",
+        "} -args (Get-Item -ErrorAction Stop -LiteralPath $dir)"
     ],
     "checkver": {
         "github": "https://github.com/SpectrumQT/XXMI-Launcher"
