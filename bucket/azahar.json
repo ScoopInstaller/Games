@@ -1,5 +1,5 @@
 {
-    "version": "2126.2",
+    "version": "2127.1",
     "description": "Open source 3DS emulator project based on Citra",
     "homepage": "https://azahar-emu.org/",
     "license": {
@@ -8,11 +8,11 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msys2-2126.2.zip",
-            "hash": "aa6d4c631c883355e50f5f62fd26a0e053d63e4cc29b8ded6b3b7d175ec3864e"
+            "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-windows-mxe-2127.1.zip",
+            "hash": "36fb9a0c76b12cf9a539a4061fa51f421de6ec1f0cc377b6cef2f3089675fede"
         }
     },
-    "extract_dir": "azahar-windows-msys2-2126.2",
+    "extract_dir": "azahar-windows-mxe-2127.1",
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\\user\")) {",
         "   New-Item -Path \"$persist_dir\" -Name \"user\" -ItemType \"directory\" | Out-Null",
@@ -35,7 +35,7 @@
         "github": "https://github.com/azahar-emu/azahar"
     },
     "autoupdate": {
-        "url": "https://github.com/azahar-emu/azahar/releases/download/$version/azahar-windows-msys2-$version.zip",
-        "extract_dir": "azahar-windows-msys2-$version"
+        "url": "https://github.com/azahar-emu/azahar/releases/download/$version/azahar-windows-mxe-$version.zip",
+        "extract_dir": "azahar-windows-mxe-$version"
     }
 }
