@@ -17,7 +17,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-x64-release.zip",
-            "hash": "7dc2211d78e497f0687b25d091484da0f90a4b2d84cd3647c94efee93852d73b",
+            "hash": "f8fa8db1dba7f21559d0706a65b9dc6b0137addf90e546ce36e58080cb2251b3",
             "post_install": [
                 "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
                 "echo \"update bin/shortcuts\"",
@@ -35,7 +35,7 @@
         },
         "arm64": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-arm64-release.zip",
-            "hash": "37deb12882dc98037bdb39daa172427f4991d230cc14a3ea571cd43a8900597f",
+            "hash": "1c7b7e7676e7a9817a2cee0bc5467f96869c29abcce1eba13be75b6df14c94f0",
             "post_install": [
                 "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
                 "echo \"update bin/shortcuts\"",
