@@ -1,5 +1,5 @@
 {
-    "version": "2.9.286",
+    "version": "2.9.287",
     "description": "A feature rich FOSS PlayStation 2 emulator (development version)",
     "homepage": "https://pcsx2.net/",
     "license": {
@@ -16,8 +16,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.9.286/pcsx2-v2.9.286-windows-x64-Qt.7z",
-            "hash": "5d20dc439060a4a820ae9e3c27a21452eff1dfeb8af82df409f5da86a15309db"
+            "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.9.287/pcsx2-v2.9.287-windows-x64-Qt.7z",
+            "hash": "b2990480cbd4b917b44dcffbb668c1bb6e5266eae6fc8487be1545ae1ad6a6f4"
         }
     },
     "pre_install": [
