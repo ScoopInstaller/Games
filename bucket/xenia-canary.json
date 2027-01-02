@@ -1,5 +1,5 @@
 {
-    "version": "20270101142528-24563c9",
+    "version": "20270102001808-7c68b73",
     "description": "Xbox 360 Emulator Research Project (development version)",
     "homepage": "https://github.com/xenia-canary/xenia-canary",
     "license": {
@@ -11,8 +11,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xenia-canary/xenia-canary/releases/download/24563c9/xenia_canary_windows.7z",
-            "hash": "ef745d6960b20775911e930eb7f7ebb24d57c64d7d0b2d9e0077cfad3372930b"
+            "url": "https://github.com/xenia-canary/xenia-canary/releases/download/7c68b73/xenia_canary_windows.7z",
+            "hash": "3432c3052886e16fcdfbed6151f882d266628695ee11913f79edb14a9c16f384"
         }
     },
     "pre_install": [
